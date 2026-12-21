@@ -14,11 +14,11 @@ Future<void> main() async {
     anonKey: dotenv.env['SUPABASE_ANON_KEY']!,
   );
 
-  runApp(const EduTrack LMSApp());
+  runApp(const EduTrackLMSApp());
 }
 
-class EduTrack LMSApp extends StatelessWidget {
-  const EduTrack LMSApp({super.key});
+class EduTrackLMSApp extends StatelessWidget {
+  const EduTrackLMSApp({super.key});
 
   @override
   Widget build(BuildContext context) {
