@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -572,7 +572,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       final serials = _allStudents
           .map((s) {
             final idStr = s.id.trim();
-            if (idStr.toUpperCase().startsWith('CC-')) {
+            if (idStr.toUpperCase().startsWith('STU-')) {
               final numberPart = idStr.substring(3);
               return int.tryParse(numberPart) ?? 0;
             }
@@ -589,7 +589,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       }
     }
 
-    final defaultId = 'CC-${nextSerial.toString().padLeft(3, '0')}';
+    final defaultId = 'STU-${nextSerial.toString().padLeft(3, '0')}';
     final idCtrl = TextEditingController(text: defaultId);
     final nameCtrl = TextEditingController();
     final contactCtrl = TextEditingController();
@@ -1087,7 +1087,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             ClipRRect(
               borderRadius: BorderRadius.circular(5),
               child: Image.asset(
-                'assets/images/codecravers_logo.png',
+                'assets/images/EduTrack LMS_logo.png',
                 height: 24,
                 width: 24,
                 fit: BoxFit.contain,
@@ -1100,7 +1100,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             ),
             const SizedBox(width: 8),
             const Text(
-              'CodeCravers Console',
+              'EduTrack LMS Console',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 18,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'admin_dashboard_screen.dart';
@@ -108,7 +108,7 @@ class _MainScreenState extends State<MainScreen> {
     final userEmail =
         widget.userEmail ??
         _supabase.auth.currentUser?.email ??
-        'admin@codecravers.edu';
+        'admin@EduTrack LMS.edu';
 
     return Scaffold(
       backgroundColor: const Color(0xFF0A0E1A),
@@ -149,7 +149,7 @@ class _MainScreenState extends State<MainScreen> {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(8),
                         child: Image.asset(
-                          'assets/images/codecravers_logo.png',
+                          'assets/images/EduTrack LMS_logo.png',
                           fit: BoxFit.contain,
                           errorBuilder: (_, __, ___) => const Icon(
                             Icons.terminal_rounded,
@@ -166,7 +166,7 @@ class _MainScreenState extends State<MainScreen> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           const Text(
-                            'CodeCravers',
+                            'EduTrack LMS',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 16,

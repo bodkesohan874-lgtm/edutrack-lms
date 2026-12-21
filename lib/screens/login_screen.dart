@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -183,7 +183,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       child: ClipOval(
                         child: Image.asset(
-                          'assets/images/codecravers_logo.png',
+                          'assets/images/EduTrack LMS_logo.png',
                           fit: BoxFit.contain,
                           errorBuilder: (context, error, stackTrace) =>
                               const Icon(
@@ -197,7 +197,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 16),
                   const Text(
-                    'CodeCravers Academy',
+                    'EduTrack LMS',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.white,

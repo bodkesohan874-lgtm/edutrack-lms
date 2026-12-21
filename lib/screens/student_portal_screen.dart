@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/student.dart';
@@ -334,7 +334,7 @@ class _StudentPortalScreenState extends State<StudentPortalScreen> {
             ClipRRect(
               borderRadius: BorderRadius.circular(5),
               child: Image.asset(
-                'assets/images/codecravers_logo.png',
+                'assets/images/EduTrack LMS_logo.png',
                 height: 22,
                 width: 22,
                 fit: BoxFit.contain,

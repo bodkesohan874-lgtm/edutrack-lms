@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -14,16 +14,16 @@ Future<void> main() async {
     anonKey: dotenv.env['SUPABASE_ANON_KEY']!,
   );
 
-  runApp(const CodeCraversApp());
+  runApp(const EduTrack LMSApp());
 }
 
-class CodeCraversApp extends StatelessWidget {
-  const CodeCraversApp({super.key});
+class EduTrack LMSApp extends StatelessWidget {
+  const EduTrack LMSApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'CodeCravers Academy',
+      title: 'EduTrack LMS',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: Brightness.dark,
