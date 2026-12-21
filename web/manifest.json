@@ -1,6 +1,6 @@
-{
-    "name": "codecravers_academy",
-    "short_name": "codecravers_academy",
+﻿{
+    "name": "edutrack_lms",
+    "short_name": "edutrack_lms",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
