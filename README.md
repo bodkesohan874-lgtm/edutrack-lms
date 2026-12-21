@@ -37,3 +37,6 @@ A reusable, cross-platform **Flutter & Supabase** Learning Management System (LM
 
 ## Author
 - **Sohan Rajaram Bodke** - [GitHub](https://github.com/bodkesohan874-lgtm)
+
+> **Project Status:** Currently paused / Work in Progress (core features like authentication, dynamic course/fee loading, and Android build pipeline are working). Further enhancements planned in upcoming iterations.
+
