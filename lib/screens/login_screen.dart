@@ -327,6 +327,51 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                           ),
                   ),
+                  const SizedBox(height: 20),
+                  Row(
+                    children: [
+                      const Expanded(child: Divider(color: Color(0xFF1F293D))),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        child: Text('Quick Demo Login', style: TextStyle(color: Colors.grey.shade500, fontSize: 12)),
+                      ),
+                      const Expanded(child: Divider(color: Color(0xFF1F293D))),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: const Color(0xFF38BDF8),
+                            side: const BorderSide(color: Color(0xFF1F293D)),
+                            backgroundColor: const Color(0xFF0A0E1A),
+                            padding: const EdgeInsets.symmetric(vertical: 11),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                          ),
+                          onPressed: _isAuthenticating ? null : () => _demoLogin('Admin', '9876543210', 'admin123'),
+                          icon: const Icon(Icons.admin_panel_settings_outlined, size: 16),
+                          label: const Text('Demo Admin', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: const Color(0xFF38BDF8),
+                            side: const BorderSide(color: Color(0xFF1F293D)),
+                            backgroundColor: const Color(0xFF0A0E1A),
+                            padding: const EdgeInsets.symmetric(vertical: 11),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                          ),
+                          onPressed: _isAuthenticating ? null : () => _demoLogin('Student', '9890122222', '2222'),
+                          icon: const Icon(Icons.school_outlined, size: 16),
+                          label: const Text('Demo Student', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                        ),
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),
@@ -336,4 +381,5 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 }
+
 
