@@ -100,6 +100,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   }
 
   void _confirmDeleteStudent(Student student) {
+    if (!guardDemoAction(context)) return;
     showDialog(
       context: context,
       builder: (dialogCtx) => AlertDialog(
@@ -171,6 +172,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   }
 
   void _showEditStudentDialog(Student student) {
+    if (!guardDemoAction(context)) return;
     final nameCtrl = TextEditingController(text: student.name);
     final phoneCtrl = TextEditingController(text: student.phone);
     final parentPhoneCtrl = TextEditingController(text: student.parentPhone);
@@ -543,6 +545,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   }
 
   Future<void> _showAddStudentDialog() async {
+    if (!guardDemoAction(context)) return;
     try {
       final courseData = await _supabase
           .from('courses')
@@ -2002,3 +2005,4 @@ class _SmallMetricCard extends StatelessWidget {
     );
   }
 }
+

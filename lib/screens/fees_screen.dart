@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -121,6 +121,7 @@ class _FeesScreenState extends State<FeesScreen> {
   }
 
   void _showCollectFeeDialog(Student student) {
+    if (!guardDemoAction(context)) return;
     final amountCtrl = TextEditingController();
     final remainingDue = (student.totalFee - student.paidFee).clamp(
       0.0,
@@ -965,3 +966,4 @@ class _FeesScreenState extends State<FeesScreen> {
     );
   }
 }
+

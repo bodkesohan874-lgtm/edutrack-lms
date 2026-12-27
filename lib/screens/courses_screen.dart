@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/course.dart';
@@ -73,6 +73,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
   }
 
   void _showAddEditCourseDialog([Course? course]) {
+    if (!guardDemoAction(context)) return;
     final nameCtrl = TextEditingController(text: course?.name ?? '');
     final feeCtrl = TextEditingController(
       text: course != null ? course.feeAmount.toInt().toString() : '2000',
@@ -326,3 +327,4 @@ class _CoursesScreenState extends State<CoursesScreen> {
     );
   }
 }
+

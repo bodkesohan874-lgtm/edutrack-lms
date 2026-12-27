@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+﻿import 'utils/app_events.dart';
+import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -62,6 +63,7 @@ class _AuthGateState extends State<AuthGate> {
     final savedRole = prefs.getString('cc_role');
     final savedPhone = prefs.getString('cc_phone');
     final savedPass = prefs.getString('cc_pass');
+    final savedDemo = prefs.getBool('cc_demo') ?? false;
 
     if (mounted) {
       setState(() {
@@ -70,6 +72,7 @@ class _AuthGateState extends State<AuthGate> {
           _currentUserPhone = savedPhone;
           _currentPassword = savedPass ?? '';
         }
+        isDemoMode = savedDemo;
         _isCheckingSession = false;
       });
     }
@@ -80,6 +83,7 @@ class _AuthGateState extends State<AuthGate> {
     await prefs.setString('cc_role', role);
     await prefs.setString('cc_phone', phone);
     await prefs.setString('cc_pass', password);
+    await prefs.setBool('cc_demo', isDemoMode);
 
     if (mounted) {
       setState(() {
@@ -95,6 +99,8 @@ class _AuthGateState extends State<AuthGate> {
     await prefs.remove('cc_role');
     await prefs.remove('cc_phone');
     await prefs.remove('cc_pass');
+    await prefs.remove('cc_demo');
+    isDemoMode = false;
 
     if (mounted) {
       setState(() {
@@ -132,3 +138,4 @@ class _AuthGateState extends State<AuthGate> {
     );
   }
 }
+

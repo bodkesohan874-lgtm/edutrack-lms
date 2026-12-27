@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../utils/app_events.dart';
@@ -647,6 +647,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
   }
 
   Future<void> _setStatus(String studentId, String status) async {
+    if (!guardDemoAction(context)) return;
     if (!_isToday) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -691,6 +692,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
   }
 
   Future<void> _markAllPresent() async {
+    if (!guardDemoAction(context)) return;
     if (!_isToday) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -1333,3 +1335,4 @@ class _StatPill extends StatelessWidget {
     );
   }
 }
+

@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+﻿import '../utils/app_events.dart';
+import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -48,6 +49,7 @@ class _LoginScreenState extends State<LoginScreen> {
   
   Future<void> _demoLogin(String role, String phone, String password) async {
     if (_isAuthenticating) return;
+    isDemoMode = true;
     setState(() {
       _selectedRole = role;
       _phoneCtrl.text = phone;
@@ -381,5 +383,6 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 }
+
 
 
