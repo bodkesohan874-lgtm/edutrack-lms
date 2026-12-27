@@ -113,11 +113,23 @@ class _StudentPortalScreenState extends State<StudentPortalScreen> {
         }).toList();
       } catch (_) {}
 
-      if (mounted) {        setState(() {
+      List leaveList = [];
+      try {
+        final leaveRes = await _supabase
+            .from('leave_requests')
+            .select('id, course, leave_date, reason, status')
+            .eq('student_id', student.id.trim())
+            .order('created_at', ascending: false);
+        leaveList = List.from(leaveRes);
+      } catch (_) {}
+
+      if (mounted) {
+        setState(() {
           _currentStudent = student;
           _notices = noticeList;
           _attendanceHistory = List<PortalRecord>.from(attendanceRes);
           _leaveHistory = leaveList;
+          
           _feeHistory = txList;
           _isLoading = false;
         });
@@ -1430,6 +1442,9 @@ class _FeeMetric extends StatelessWidget {
     );
   }
 }
+
+
+
 
 
 
