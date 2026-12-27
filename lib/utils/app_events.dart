@@ -13,7 +13,7 @@ void triggerRosterSync() {
 bool isDemoMode = false;
 
 bool guardDemoAction(BuildContext context) {
-  if (isDemoMode) {
+  if (isDemoMode || kIsWeb) {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         backgroundColor: Color(0xFFF59E0B),
@@ -27,3 +27,4 @@ bool guardDemoAction(BuildContext context) {
   }
   return true;
 }
+
