@@ -12,7 +12,7 @@ class NoticesScreen extends StatefulWidget {
 
 class _NoticesScreenState extends State<NoticesScreen> {
   final _supabase = Supabase.instance.client;
-  List> _notices = [];
+  List _notices = [];
   List<String> _courseOptions = ['All'];
   bool _isLoading = true;
 
@@ -42,7 +42,7 @@ class _NoticesScreenState extends State<NoticesScreen> {
 
       if (mounted) {
         setState(() {
-          _notices = List>.from(noticesRes);
+          _notices = List.from(noticesRes);
           _courseOptions = ['All', ...dynamicCourses];
           _isLoading = false;
         });
@@ -418,5 +418,6 @@ class _NoticesScreenState extends State<NoticesScreen> {
     );
   }
 }
+
 
 
