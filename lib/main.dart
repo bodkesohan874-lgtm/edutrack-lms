@@ -60,19 +60,14 @@ class _AuthGateState extends State<AuthGate> {
 
   Future<void> _restoreSession() async {
     final prefs = await SharedPreferences.getInstance();
-    final savedRole = prefs.getString('cc_role');
-    final savedPhone = prefs.getString('cc_phone');
-    final savedPass = prefs.getString('cc_pass');
-    final savedDemo = prefs.getBool('cc_demo') ?? false;
+    await prefs.remove('cc_role');
+    await prefs.remove('cc_phone');
+    await prefs.remove('cc_pass');
+    await prefs.remove('cc_demo');
+    isDemoMode = false;
 
     if (mounted) {
       setState(() {
-        if (savedRole != null && savedPhone != null && savedRole.isNotEmpty) {
-          _activeRole = savedRole;
-          _currentUserPhone = savedPhone;
-          _currentPassword = savedPass ?? '';
-        }
-        isDemoMode = savedDemo;
         _isCheckingSession = false;
       });
     }
@@ -138,4 +133,5 @@ class _AuthGateState extends State<AuthGate> {
     );
   }
 }
+
 
