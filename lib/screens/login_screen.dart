@@ -45,6 +45,16 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
+  
+  Future<void> _demoLogin(String role, String phone, String password) async {
+    if (_isAuthenticating) return;
+    setState(() {
+      _selectedRole = role;
+      _phoneCtrl.text = phone;
+      _passwordCtrl.text = password;
+    });
+    await _submitLogin();
+  }
   Future<void> _submitLogin() async {
     final phone = _phoneCtrl.text.trim();
     final password = _passwordCtrl.text.trim();
@@ -326,3 +336,4 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 }
+

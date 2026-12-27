@@ -338,7 +338,7 @@ class _StudentPortalScreenState extends State<StudentPortalScreen> {
                 height: 22,
                 width: 22,
                 fit: BoxFit.contain,
-                errorBuilder: (_, __, ___) => const Icon(
+                errorBuilder: (_, _, _) => const Icon(
                   Icons.terminal_rounded,
                   color: Color(0xFF38BDF8),
                   size: 18,
@@ -797,7 +797,7 @@ class _StudentPortalScreenState extends State<StudentPortalScreen> {
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       itemCount: enrolledCourses.length + 1,
-                      separatorBuilder: (_, __) => const SizedBox(width: 8),
+                      separatorBuilder: (_, _) => const SizedBox(width: 8),
                       itemBuilder: (ctx, idx) {
                         final label = idx == 0
                             ? 'All'
@@ -851,7 +851,7 @@ class _StudentPortalScreenState extends State<StudentPortalScreen> {
                     )
                   : SliverList.separated(
                       itemCount: logs.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 8),
+                      separatorBuilder: (_, _) => const SizedBox(height: 8),
                       itemBuilder: (ctx, idx) {
                         final entry = logs[idx];
                         final date = (entry['date'] ?? '').toString();
@@ -969,7 +969,7 @@ class _StudentPortalScreenState extends State<StudentPortalScreen> {
                     )
                   : SliverList.separated(
                       itemCount: _feeHistory.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 8),
+                      separatorBuilder: (_, _) => const SizedBox(height: 8),
                       itemBuilder: (ctx, idx) {
                         final tx = _feeHistory[idx];
                         final amount = (tx['amount'] as num?)?.toInt() ?? 0;

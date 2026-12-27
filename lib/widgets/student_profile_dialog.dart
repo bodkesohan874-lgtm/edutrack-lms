@@ -291,7 +291,7 @@ class _StudentProfileDialogState extends State<StudentProfileDialog> {
                     )
                   : ListView.separated(
                       itemCount: _attendanceHistory.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 6),
+                      separatorBuilder: (_, _) => const SizedBox(height: 6),
                       itemBuilder: (ctx, idx) {
                         final row = _attendanceHistory[idx];
                         final st = (row['status'] ?? '')

@@ -463,7 +463,7 @@ class _FeesScreenState extends State<FeesScreen> {
                           child: ListView.separated(
                             scrollDirection: Axis.horizontal,
                             itemCount: catalog.length,
-                            separatorBuilder: (_, __) =>
+                            separatorBuilder: (_, _) =>
                                 const SizedBox(width: 8),
                             itemBuilder: (ctx, idx) {
                               final courseName = catalog[idx];
@@ -626,13 +626,15 @@ class _FeesScreenState extends State<FeesScreen> {
                           ),
                           child: TextField(
                             onChanged: (val) {
-                              if (_searchDebounce?.isActive ?? false)
+                              if (_searchDebounce?.isActive ?? false) {
                                 _searchDebounce!.cancel();
+                              }
                               _searchDebounce = Timer(
                                 const Duration(milliseconds: 250),
                                 () {
-                                  if (mounted)
+                                  if (mounted) {
                                     setState(() => _searchQuery = val);
+                                  }
                                 },
                               );
                             },
@@ -741,7 +743,7 @@ class _FeesScreenState extends State<FeesScreen> {
                           )
                         : SliverList.separated(
                             itemCount: filtered.length,
-                            separatorBuilder: (_, __) =>
+                            separatorBuilder: (_, _) =>
                                 const SizedBox(height: 8),
                             itemBuilder: (ctx, idx) {
                               final student = filtered[idx];

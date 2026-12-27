@@ -390,7 +390,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                               )
                             : ListView.separated(
                                 itemCount: enrolled.length,
-                                separatorBuilder: (_, __) =>
+                                separatorBuilder: (_, _) =>
                                     const SizedBox(height: 8),
                                 itemBuilder: (itemCtx, idx) {
                                   final s = enrolled[idx];
@@ -768,8 +768,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
               onPrimary: Colors.white,
               surface: Color(0xFF131B2E),
               onSurface: Colors.white,
-            ),
-            dialogBackgroundColor: const Color(0xFF131B2E),
+            ), dialogTheme: DialogThemeData(backgroundColor: const Color(0xFF131B2E)),
           ),
           child: child!,
         );
@@ -971,7 +970,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                         child: ListView.separated(
                           scrollDirection: Axis.horizontal,
                           itemCount: catalog.length,
-                          separatorBuilder: (_, __) => const SizedBox(width: 8),
+                          separatorBuilder: (_, _) => const SizedBox(width: 8),
                           itemBuilder: (ctx, idx) {
                             final cName = catalog[idx];
                             final isSelected = _selectedCourse == cName;
@@ -1140,7 +1139,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                         )
                       : SliverList.separated(
                           itemCount: students.length,
-                          separatorBuilder: (_, __) =>
+                          separatorBuilder: (_, _) =>
                               const SizedBox(height: 8),
                           itemBuilder: (ctx, idx) {
                             final s = students[idx];

@@ -235,7 +235,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
           : ListView.separated(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               itemCount: _courses.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 8),
+              separatorBuilder: (_, _) => const SizedBox(height: 8),
               itemBuilder: (ctx, idx) {
                 final course = _courses[idx];
                 final count = _getEnrollmentCount(course.name);

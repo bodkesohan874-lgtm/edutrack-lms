@@ -1355,13 +1355,15 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                   ),
                                   child: TextField(
                                     onChanged: (val) {
-                                      if (_searchDebounce?.isActive ?? false)
+                                      if (_searchDebounce?.isActive ?? false) {
                                         _searchDebounce!.cancel();
+                                      }
                                       _searchDebounce = Timer(
                                         const Duration(milliseconds: 250),
                                         () {
-                                          if (mounted)
+                                          if (mounted) {
                                             setState(() => _searchQuery = val);
+                                          }
                                         },
                                       );
                                     },
@@ -1500,10 +1502,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                         );
                                       }).toList(),
                                       onChanged: (val) {
-                                        if (val != null)
+                                        if (val != null) {
                                           setState(
                                             () => _selectedCourseFilter = val,
                                           );
+                                        }
                                       },
                                     ),
                                   ),
@@ -1579,7 +1582,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                             )
                           : SliverList.separated(
                               itemCount: filtered.length,
-                              separatorBuilder: (_, __) =>
+                              separatorBuilder: (_, _) =>
                                   const SizedBox(height: 8),
                               itemBuilder: (ctx, idx) {
                                 final student = filtered[idx];
@@ -1773,7 +1776,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
                       sliver: SliverList.separated(
                         itemCount: courseGroups.length,
-                        separatorBuilder: (_, __) => const SizedBox(height: 8),
+                        separatorBuilder: (_, _) => const SizedBox(height: 8),
                         itemBuilder: (ctx, idx) {
                           final courseName = courseGroups.keys.elementAt(idx);
                           final studentsInCourse = courseGroups[courseName]!;

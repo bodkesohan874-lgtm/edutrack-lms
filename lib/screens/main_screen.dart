@@ -151,7 +151,7 @@ class _MainScreenState extends State<MainScreen> {
                         child: Image.asset(
                           'assets/images/EduTrack LMS_logo.png',
                           fit: BoxFit.contain,
-                          errorBuilder: (_, __, ___) => const Icon(
+                          errorBuilder: (_, _, _) => const Icon(
                             Icons.terminal_rounded,
                             color: Colors.white,
                             size: 24,
