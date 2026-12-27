@@ -28,6 +28,7 @@ class _StudentPortalScreenState extends State<StudentPortalScreen> {
   List<PortalRecord> _attendanceHistory = [];
   List<PortalRecord> _feeHistory = [];
   List<PortalRecord> _notices = [];
+  List _leaveHistory = [];
   bool _isLoading = true;
   String _errorMessage = '';
   String _selectedCourseFilter = 'All';
@@ -128,6 +129,157 @@ class _StudentPortalScreenState extends State<StudentPortalScreen> {
         });
       }
     }
+  }
+
+  void _showApplyLeaveDialog() {
+    if (!guardDemoAction(context)) return;
+    if (_currentStudent == null) return;
+
+    final student = _currentStudent!;
+    final courses = student.course
+        .split(',')
+        .map((c) => c.trim())
+        .where((c) => c.isNotEmpty)
+        .toList();
+    String selectedCourse = courses.isNotEmpty ? courses.first : 'General';
+    final now = DateTime.now().add(const Duration(days: 1));
+    final dateCtrl = TextEditingController(
+      text: '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}',
+    );
+    final reasonCtrl = TextEditingController();
+    bool isSaving = false;
+
+    showDialog(
+      context: context,
+      builder: (dialogCtx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          backgroundColor: const Color(0xFF131B2E),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          title: const Row(
+            children: [
+              Icon(Icons.event_busy_rounded, color: Color(0xFF38BDF8), size: 20),
+              SizedBox(width: 8),
+              Text(
+                'Apply for Leave',
+                style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextField(
+                controller: dateCtrl,
+                style: const TextStyle(color: Colors.white, fontSize: 13.5),
+                decoration: InputDecoration(
+                  isDense: true,
+                  labelText: 'Leave Date (YYYY-MM-DD)',
+                  labelStyle: const TextStyle(color: Colors.white54, fontSize: 12),
+                  floatingLabelBehavior: FloatingLabelBehavior.always,
+                  filled: true,
+                  fillColor: const Color(0xFF0A0E1A),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    borderSide: const BorderSide(color: Color(0xFF1F293D)),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: reasonCtrl,
+                maxLines: 2,
+                style: const TextStyle(color: Colors.white, fontSize: 13.5),
+                decoration: InputDecoration(
+                  isDense: true,
+                  labelText: 'Reason',
+                  hintText: 'e.g. Family function / Medical',
+                  hintStyle: const TextStyle(color: Colors.white24, fontSize: 12),
+                  labelStyle: const TextStyle(color: Colors.white54, fontSize: 12),
+                  floatingLabelBehavior: FloatingLabelBehavior.always,
+                  filled: true,
+                  fillColor: const Color(0xFF0A0E1A),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    borderSide: const BorderSide(color: Color(0xFF1F293D)),
+                  ),
+                ),
+              ),
+              if (courses.length > 1) ...[
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 6,
+                  children: courses.map((crs) {
+                    final sel = selectedCourse == crs;
+                    return ChoiceChip(
+                      label: Text(crs),
+                      selected: sel,
+                      selectedColor: const Color(0xFF2563EB),
+                      backgroundColor: const Color(0xFF0A0E1A),
+                      labelStyle: TextStyle(color: sel ? Colors.white : Colors.white60, fontSize: 11.5),
+                      onSelected: (_) => setDialogState(() => selectedCourse = crs),
+                    );
+                  }).toList(),
+                ),
+              ],
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogCtx),
+              child: const Text('Cancel', style: TextStyle(color: Colors.white54)),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF2563EB),
+                foregroundColor: Colors.white,
+              ),
+              onPressed: isSaving
+                  ? null
+                  : () async {
+                      final d = dateCtrl.text.trim();
+                      final r = reasonCtrl.text.trim();
+                      if (d.isEmpty || r.isEmpty) return;
+                      setDialogState(() => isSaving = true);
+                      try {
+                        await _supabase.from('leave_requests').insert({
+                          'student_id': student.id.trim(),
+                          'student_name': student.name.trim(),
+                          'course': selectedCourse,
+                          'leave_date': d,
+                          'reason': r,
+                          'status': 'Pending',
+                        });
+                        if (dialogCtx.mounted) Navigator.pop(dialogCtx);
+                        _loadPortalData();
+                        if (mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              backgroundColor: Color(0xFF22C55E),
+                              content: Text('Leave request submitted!'),
+                            ),
+                          );
+                        }
+                      } catch (e) {
+                        setDialogState(() => isSaving = false);
+                        if (dialogCtx.mounted) {
+                          ScaffoldMessenger.of(dialogCtx).showSnackBar(
+                            SnackBar(
+                              backgroundColor: const Color(0xFFDC2626),
+                              content: Text('Failed: $e'),
+                            ),
+                          );
+                        }
+                      }
+                    },
+              child: isSaving
+                  ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                  : const Text('Submit', style: TextStyle(fontWeight: FontWeight.bold)),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   void _showChangePasswordDialog() {
@@ -378,6 +530,15 @@ class _StudentPortalScreenState extends State<StudentPortalScreen> {
           ],
         ),
         actions: [
+          IconButton(
+            icon: const Icon(
+              Icons.event_busy_rounded,
+              color: Color(0xFF38BDF8),
+              size: 19,
+            ),
+            tooltip: 'Apply for Leave',
+            onPressed: _showApplyLeaveDialog,
+          ),
           IconButton(
             icon: const Icon(
               Icons.key_rounded,
@@ -862,6 +1023,31 @@ class _StudentPortalScreenState extends State<StudentPortalScreen> {
                           ),
                         ),
                       ),
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () => setState(() => _activeTab = 2),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(vertical: 9),
+                            decoration: BoxDecoration(
+                              color: _activeTab == 2
+                                  ? const Color(0xFF2563EB)
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              'Leaves (${_leaveHistory.length})',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: _activeTab == 2
+                                    ? Colors.white
+                                    : Colors.white54,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 12.5,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -1025,6 +1211,82 @@ class _StudentPortalScreenState extends State<StudentPortalScreen> {
                       },
                     ),
             )
+          else if (_activeTab == 2)
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              sliver: _leaveHistory.isEmpty
+                  ? const SliverToBoxAdapter(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(vertical: 28),
+                        child: Center(
+                          child: Text(
+                            'No leave requests submitted yet.',
+                            style: TextStyle(color: Colors.white38, fontSize: 13),
+                          ),
+                        ),
+                      ),
+                    )
+                  : SliverList.separated(
+                      itemCount: _leaveHistory.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 8),
+                      itemBuilder: (ctx, idx) {
+                        final lr = _leaveHistory[idx];
+                        final lDate = (lr['leave_date'] ?? '').toString();
+                        final lCourse = (lr['course'] ?? '').toString();
+                        final lReason = (lr['reason'] ?? '').toString();
+                        final lStatus = (lr['status'] ?? 'Pending').toString();
+                        final Color lColor = lStatus == 'Approved'
+                            ? const Color(0xFF22C55E)
+                            : (lStatus == 'Rejected'
+                                ? const Color(0xFFEF4444)
+                                : const Color(0xFFF59E0B));
+
+                        return Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF131B2E),
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(color: const Color(0xFF1F293D)),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      '$lDate • $lCourse',
+                                      style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold),
+                                    ),
+                                    const SizedBox(height: 3),
+                                    Text(
+                                      lReason,
+                                      style: const TextStyle(color: Colors.white60, fontSize: 12),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: lColor.withValues(alpha: 0.15),
+                                  borderRadius: BorderRadius.circular(6),
+                                  border: Border.all(color: lColor.withValues(alpha: 0.4)),
+                                ),
+                                child: Text(
+                                  lStatus,
+                                  style: TextStyle(color: lColor, fontSize: 11, fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+            )
           else
             SliverPadding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -1167,6 +1429,7 @@ class _FeeMetric extends StatelessWidget {
     );
   }
 }
+
 
 
 

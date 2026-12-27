@@ -6,6 +6,7 @@ import 'attendance_screen.dart';
 import 'courses_screen.dart';
 import 'fees_screen.dart';
 import 'notices_screen.dart';
+import 'leave_requests_screen.dart';
 import 'student_portal_screen.dart';
 
 class MainScreen extends StatefulWidget {
@@ -36,6 +37,7 @@ class _MainScreenState extends State<MainScreen> {
     const CoursesScreen(),
     const AttendanceScreen(),
     const NoticesScreen(),
+    const LeaveRequestsScreen(),
   ];
 
   void _handleSignOut() {
@@ -286,6 +288,12 @@ class _MainScreenState extends State<MainScreen> {
                       title: 'Notice Board',
                       subtitle: 'Send announcements to students',
                     ),
+                    _buildDrawerTile(
+                      index: 5,
+                      icon: Icons.event_busy_rounded,
+                      title: 'Leave Requests',
+                      subtitle: 'Approve or reject student leaves',
+                    ),
                     const Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: 10,
@@ -456,4 +464,5 @@ class _MainScreenState extends State<MainScreen> {
     );
   }
 }
+
 
