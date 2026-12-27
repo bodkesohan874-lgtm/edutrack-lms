@@ -27,6 +27,7 @@ class _StudentPortalScreenState extends State<StudentPortalScreen> {
   Student? _currentStudent;
   List<PortalRecord> _attendanceHistory = [];
   List<PortalRecord> _feeHistory = [];
+  List<PortalRecord> _notices = [];
   bool _isLoading = true;
   String _errorMessage = '';
   String _selectedCourseFilter = 'All';
@@ -93,9 +94,27 @@ class _StudentPortalScreenState extends State<StudentPortalScreen> {
         txList = List<PortalRecord>.from(feeRes);
       } catch (_) {}
 
-      if (mounted) {
-        setState(() {
+      List<PortalRecord> noticeList = [];
+      try {
+        final noticeRes = await _supabase
+            .from('notices')
+            .select('title, message, course, created_at')
+            .order('created_at', ascending: false);
+
+        final myCourses = student.course
+            .split(',')
+            .map((c) => c.trim().toLowerCase())
+            .toSet();
+
+        noticeList = List<PortalRecord>.from(noticeRes).where((n) {
+          final target = (n['course'] ?? 'All').toString().trim().toLowerCase();
+          return target == 'all' || myCourses.contains(target);
+        }).toList();
+      } catch (_) {}
+
+      if (mounted) {        setState(() {
           _currentStudent = student;
+          _notices = noticeList;
           _attendanceHistory = List<PortalRecord>.from(attendanceRes);
           _feeHistory = txList;
           _isLoading = false;
@@ -728,6 +747,61 @@ class _StudentPortalScreenState extends State<StudentPortalScreen> {
                 ),
                 const SizedBox(height: 16),
 
+                if (_notices.isNotEmpty) ...[
+                  const SizedBox(height: 14),
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF131B2E),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: const Color(0xFF38BDF8).withValues(alpha: 0.35),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Row(
+                          children: [
+                            Icon(Icons.campaign_rounded, color: Color(0xFF38BDF8), size: 17),
+                            SizedBox(width: 8),
+                            Text(
+                              'LATEST NOTICES',
+                              style: TextStyle(
+                                color: Colors.white60,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 0.7,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        ..._notices.take(3).map((n) => Padding(
+                              padding: const EdgeInsets.only(bottom: 8.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    (n['title'] ?? '').toString(),
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    (n['message'] ?? '').toString(),
+                                    style: const TextStyle(color: Colors.white70, fontSize: 12),
+                                  ),
+                                ],
+                              ),
+                            )),
+                      ],
+                    ),
+                  ),
+                ],
                 // Section Switcher (Attendance Log vs Payment Receipts)
                 Container(
                   padding: const EdgeInsets.all(4),
@@ -1093,5 +1167,6 @@ class _FeeMetric extends StatelessWidget {
     );
   }
 }
+
 
 

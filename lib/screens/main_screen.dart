@@ -5,6 +5,7 @@ import 'admin_dashboard_screen.dart';
 import 'attendance_screen.dart';
 import 'courses_screen.dart';
 import 'fees_screen.dart';
+import 'notices_screen.dart';
 import 'student_portal_screen.dart';
 
 class MainScreen extends StatefulWidget {
@@ -34,6 +35,7 @@ class _MainScreenState extends State<MainScreen> {
     const FeesScreen(),
     const CoursesScreen(),
     const AttendanceScreen(),
+    const NoticesScreen(),
   ];
 
   void _handleSignOut() {
@@ -278,6 +280,12 @@ class _MainScreenState extends State<MainScreen> {
                       title: 'Daily Attendance',
                       subtitle: 'Track presence by course & date',
                     ),
+                    _buildDrawerTile(
+                      index: 4,
+                      icon: Icons.campaign_rounded,
+                      title: 'Notice Board',
+                      subtitle: 'Send announcements to students',
+                    ),
                     const Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: 10,
@@ -448,3 +456,4 @@ class _MainScreenState extends State<MainScreen> {
     );
   }
 }
+
