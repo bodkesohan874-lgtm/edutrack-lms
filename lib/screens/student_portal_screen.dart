@@ -117,6 +117,7 @@ class _StudentPortalScreenState extends State<StudentPortalScreen> {
           _currentStudent = student;
           _notices = noticeList;
           _attendanceHistory = List<PortalRecord>.from(attendanceRes);
+          _leaveHistory = leaveList;
           _feeHistory = txList;
           _isLoading = false;
         });
@@ -1429,6 +1430,7 @@ class _FeeMetric extends StatelessWidget {
     );
   }
 }
+
 
 
 
