@@ -78,47 +78,50 @@ class _LoginScreenState extends State<LoginScreen> {
         ? digitsOnly.substring(digitsOnly.length - 10)
         : digitsOnly;
 
-    try {
-      final tableName = _isAdmin ? 'admins' : 'students';
+    final authEmail = '$last10@edutrack.local';
 
-      var res = await _supabase
-          .from(tableName)
-          .select('phone, password')
-          .eq('phone', phone)
+    try {
+      final authResponse = await _supabase.auth.signInWithPassword(
+        email: authEmail,
+        password: password,
+      );
+
+      final user = authResponse.user;
+      if (user == null) {
+        if (!mounted) return;
+        setState(() => _isAuthenticating = false);
+        _showError('Phone number and password don\'t match.');
+        return;
+      }
+
+      final roleRes = await _supabase
+          .from('user_roles')
+          .select('role')
+          .eq('user_id', user.id)
           .maybeSingle();
 
-      if (res == null && last10.isNotEmpty) {
-        res = await _supabase
-            .from(tableName)
-            .select('phone, password')
-            .ilike('phone', '%$last10')
-            .maybeSingle();
+      final actualRole = (roleRes?['role'] ?? 'student').toString().toLowerCase();
+
+      if (_isAdmin && actualRole != 'admin') {
+        await _supabase.auth.signOut();
+        if (!mounted) return;
+        setState(() => _isAuthenticating = false);
+        _showError('This account does not have Admin access.');
+        return;
       }
 
       if (!mounted) return;
       setState(() => _isAuthenticating = false);
-
-      if (res == null) {
-        _showError('Phone number and password don\'t match.');
-        return;
-      }
-
-      final storedPassword = (res['password'] ?? '').toString().trim();
-      final fallbackPin = last10.length >= 4
-          ? last10.substring(last10.length - 4)
-          : last10;
-
-      // Admins must have an explicit password; students fall back to last 4 digits if unset
-      final expectedPassword = _isAdmin
-          ? storedPassword
-          : (storedPassword.isNotEmpty ? storedPassword : fallbackPin);
-
-      if (expectedPassword.isEmpty || password != expectedPassword) {
-        _showError('Phone number and password don\'t match.');
-        return;
-      }
-
       widget.onLoginSuccess(_selectedRole, phone, password);
+    } on AuthException catch (e) {
+      if (mounted) {
+        setState(() => _isAuthenticating = false);
+        _showError(
+          e.message.toLowerCase().contains('invalid')
+              ? 'Phone number and password don\'t match.'
+              : e.message,
+        );
+      }
     } catch (e) {
       if (mounted) {
         setState(() => _isAuthenticating = false);
@@ -367,7 +370,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             padding: const EdgeInsets.symmetric(vertical: 11),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           ),
-                          onPressed: _isAuthenticating ? null : () => _demoLogin('Student', '9890122222', '2222'),
+                          onPressed: _isAuthenticating ? null : () => _demoLogin('Student', '9890122222', 'student123'),
                           icon: const Icon(Icons.school_outlined, size: 16),
                           label: const Text('Demo Student', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
                         ),
