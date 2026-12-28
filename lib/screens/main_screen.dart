@@ -153,7 +153,7 @@ class _MainScreenState extends State<MainScreen> {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(8),
                         child: Image.asset(
-                          'assets/images/edutrack_logo.png',
+                          'assets/images/codecravers_logo.png',
                           fit: BoxFit.contain,
                           errorBuilder: (_, _, _) => const Icon(
                             Icons.terminal_rounded,

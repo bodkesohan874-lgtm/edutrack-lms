@@ -1090,7 +1090,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             ClipRRect(
               borderRadius: BorderRadius.circular(5),
               child: Image.asset(
-                'assets/images/edutrack_logo.png',
+                'assets/images/codecravers_logo.png',
                 height: 24,
                 width: 24,
                 fit: BoxFit.contain,
