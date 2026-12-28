@@ -520,7 +520,7 @@ class _StudentPortalScreenState extends State<StudentPortalScreen> {
             ClipRRect(
               borderRadius: BorderRadius.circular(5),
               child: Image.asset(
-                'assets/images/EduTrack LMS_logo.png',
+                'assets/images/edutrack_logo.png',
                 height: 22,
                 width: 22,
                 fit: BoxFit.contain,
@@ -1442,6 +1442,8 @@ class _FeeMetric extends StatelessWidget {
     );
   }
 }
+
+
 
 
 
